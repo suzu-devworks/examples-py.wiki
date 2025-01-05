@@ -68,8 +68,19 @@ this directory structure should now look like this:
 └── uv.lock
 ```
 
-The commonly seen `--explicit-package-bases` did not change the results.
+The commonly seen option `--explicit-package-bases` did not change the results.
 
 The fully qualified name of a module is determined by the mypy options --no-namespace-packages and --explicit-package-bases,
 which we won't discuss here.
+
+We found that mypy does not allow the same module name in the workspace environment.
+
+Let's consider some possible solutions.
+
+1. Rename your tests to unique names. although this looks odd with the standard Python src-layout.
+2. Don't put `__init__.py` in `tests`, but create a folder for the namespace under tests, just like `src`. 
+3. Exclude it when checking in bulk. --exclude
+4. Look for pyproject.toml in your workspace and run mypy in that location.
+
+
 
