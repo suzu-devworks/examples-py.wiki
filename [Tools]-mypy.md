@@ -67,3 +67,5 @@ this directory structure should now look like this:
 ├── README.md
 └── uv.lock
 ```
+
+The commonly seen `--explicit-package-bases` did not change the results.
