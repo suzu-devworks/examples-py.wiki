@@ -6,3 +6,39 @@
 
 In the workspace configuration of uv or rye, the tests folder is sometimes registered as the module name, which can be a problem.
 
+Check with verbose:
+
+```shell
+uv run mypy --config-file=.mypy.ini -v .
+```
+
+```console
+OG:  Mypy Version:           1.14.1
+LOG:  Config File:            /workspaces/examples-py-web/.mypy.ini
+LOG:  Configured Executable:  /workspaces/examples-py-web/.venv/bin/python
+LOG:  Current Executable:     /workspaces/examples-py-web/.venv/bin/python
+LOG:  Cache Dir:              .mypy_cache
+LOG:  Compiled:               True
+LOG:  Exclude:                []
+...
+
+LOG:  Found source:           BuildSource(path='./packages/examples-flask-media/tests/__init__.py', module='tests', has_text=False, base_dir='/workspaces/examples-py-web/packages/examples-flask-media', followed=False)
+...
+
+LOG:  Found source:           BuildSource(path='./packages/examples-playwright-started/tests/__init__.py', module='tests', has_text=False, base_dir='/workspaces/examples-py-web/packages/examples-playwright-started', followed=False)
+...
+
+LOG:  Found source:           BuildSource(path='./packages/examples-websockets/tests/__init__.py', module='tests', has_text=False, base_dir='/workspaces/examples-py-web/packages/examples-websockets', followed=False)
+...
+
+LOG:  Metadata abandoned for tests: new attributes are missing
+LOG:  Metadata not found for tests
+LOG:  Using cached AST for ./packages/examples-playwright-started/tests/__init__.py (tests)
+LOG:  Build finished in 0.047 seconds with 1 modules, and 3 errors
+packages/examples-playwright-started/tests/__init__.py: error: Duplicate module named "tests" (also at "./packages/examples-flask-media/tests/__init__.py")
+packages/examples-playwright-started/tests/__init__.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+packages/examples-playwright-started/tests/__init__.py: note: Common resolutions include: a) using `--exclude` to avoid checking one of them, b) adding `__init__.py` somewhere, c) using `--explicit-package-bases` or adjusting MYPYPATH
+Found 1 error in 1 file (errors prevented further checking)
+```
+
+`tests` are considered as packages.
