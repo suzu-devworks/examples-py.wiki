@@ -42,3 +42,31 @@ Found 1 error in 1 file (errors prevented further checking)
 ```
 
 `tests` are considered as packages.
+
+this directory structure should now look like this:
+
+```console
+.
+├── packages
+│   ├── examples-flask-media
+│   │   ├── pyproject.toml
+│   │   ├── README.md
+│   │   ├── src
+│   │   │   ├── examples
+│   │   │   │   └── __init__.py
+│   │   │   └── examples_flask_media
+│   │   │       └── __init__.py
+│   │   └── tests
+│   │       └── __init__.py
+│   └── examples-playwright-started
+│       ├── pyproject.toml
+│       ├── README.md
+│       ├── src
+│       │   └── examples_playwright_started
+│       │       └── __init__.py
+│       └── tests
+│           └── __init__.py
+├── pyproject.toml
+├── README.md
+└── uv.lock
+```
