@@ -28,9 +28,6 @@ LOG:  Found source:           BuildSource(path='./packages/examples-flask-media/
 LOG:  Found source:           BuildSource(path='./packages/examples-playwright-started/tests/__init__.py', module='tests', has_text=False, base_dir='/workspaces/examples-py-web/packages/examples-playwright-started', followed=False)
 ...
 
-LOG:  Found source:           BuildSource(path='./packages/examples-websockets/tests/__init__.py', module='tests', has_text=False, base_dir='/workspaces/examples-py-web/packages/examples-websockets', followed=False)
-...
-
 LOG:  Metadata abandoned for tests: new attributes are missing
 LOG:  Metadata not found for tests
 LOG:  Using cached AST for ./packages/examples-playwright-started/tests/__init__.py (tests)
