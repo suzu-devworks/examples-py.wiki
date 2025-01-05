@@ -69,3 +69,7 @@ this directory structure should now look like this:
 ```
 
 The commonly seen `--explicit-package-bases` did not change the results.
+
+The fully qualified name of a module is determined by the mypy options --no-namespace-packages and --explicit-package-bases,
+which we won't discuss here.
+
