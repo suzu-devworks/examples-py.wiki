@@ -68,7 +68,7 @@ this directory structure should now look like this:
 └── uv.lock
 ```
 
-The commonly seen option `--explicit-package-bases` did not change the results.
+The most common solution is to use the --explicit-package-bases option. But that didn't change the outcome.
 
 The fully qualified name of a module is determined by the mypy options --no-namespace-packages and --explicit-package-bases,
 which we won't discuss here.
