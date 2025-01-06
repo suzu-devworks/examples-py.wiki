@@ -83,4 +83,12 @@ Let's consider some possible solutions.
 4. Look for pyproject.toml in your workspace and run mypy in that location, but this is slow.
 
 
+Currently, it seems appropriate to use namespace directories. 
+
+```diff
+        └── tests
+-           └── __init__.py
++           └── examples_flask_media_tests
++               └── __init__.py
+```
 
