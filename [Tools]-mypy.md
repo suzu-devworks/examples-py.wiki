@@ -78,9 +78,9 @@ We found that mypy does not allow the same module name in the workspace environm
 Let's consider some possible solutions.
 
 1. Rename your tests to unique names. although this looks odd with the standard Python src-layout.
-2. Don't put `__init__.py` in `tests`, but create a folder for the namespace under tests, just like `src`. 
-3. Exclude it when checking in bulk. --exclude
-4. Look for pyproject.toml in your workspace and run mypy in that location.
+2. Don't put `__init__.py` in `tests`, instead create a folder for the namespace and put `__init__.py` there, just like `src`.
+3. When performing a bulk check, use the `--exclude` option to exclude `tests`.
+4. Look for pyproject.toml in your workspace and run mypy in that location, but this is slow.
 
 
 
